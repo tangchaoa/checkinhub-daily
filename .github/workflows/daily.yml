@@ -13,15 +13,8 @@ on:
           - bilibili
           - netease
         default: all
-  schedule:
-    # 每天两次：
-    # 1) UTC 09:00 = 北京 17:00，全部平台一起跑并推送汇总；
-    # 2) UTC 12:20 = 北京 20:20，只补跑网易云小众听歌。服务端每次下发的推荐
-    #    歌单数量不固定（常见 4-10 首），下午拉几首就做几首，晚上补跑能继续
-    #    把当天额度做满（每日上限 10 首）。补跑不推送，结果写进运行日志。
-    # 注意：GitHub 的 cron 在整点/高负载时可能延迟数小时。
-    - cron: "0 9 * * *"
-    - cron: "20 12 * * *"
+  # 定时改为 WorkBuddy 每日自动化任务触发（见自动化任务配置），
+  # 这里只保留 workflow_dispatch 手动触发，避免 GitHub schedule 延迟/丢弃。
 
 permissions:
   # 私有仓库需要写回 WorkBuddy 轮换后的 Token
