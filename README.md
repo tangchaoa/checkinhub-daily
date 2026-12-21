@@ -1,4 +1,4 @@
-<!-- checkinhub deployed to tangchaoa/checkinhub -->
+<!-- checkinhub deployed to tangchaoa/checkinhub-daily -->
 # CheckinHub
 
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
